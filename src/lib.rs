@@ -80,7 +80,9 @@
 //! Contributions are welcome! Please open an issue or a pull request on the [GitHub repository](https://github.com/Kajatin/jetson-gpio-rust)
 //! if you have any questions or suggestions.
 
-mod gpio;
-mod gpio_pin_data;
-pub use gpio::*;
-pub use gpio_pin_data::*;
+// mod gpio;
+// mod gpio_cdev;
+// mod gpio_error;
+// mod gpio_pin_data;
+// pub use gpio::*;
+// pub use gpio_pin_data::*;

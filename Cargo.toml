@@ -16,3 +16,6 @@ categories = ["embedded", "hardware-support"]
 
 [dependencies]
 anyhow = "1.0.68"
+libc = "0.2.154"
+nix = { version = "0.28.0", features = ["ioctl", "fs"] }
+thiserror = "1.0.59"
