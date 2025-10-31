@@ -114,8 +114,10 @@ static JETSON_TX1: &str = "JETSON_TX1";
 static JETSON_NANO: &str = "JETSON_NANO";
 static JETSON_TX2_NX: &str = "JETSON_TX2_NX";
 static JETSON_ORIN: &str = "JETSON_ORIN";
+static JETSON_ORIN_NX: &str = "JETSON_ORIN_NX";
+static JETSON_ORIN_NANO: &str = "JETSON_ORIN_NANO";
 
-static JETSON_MODELS: [&str; 8] = [
+static JETSON_MODELS: [&str; 10] = [
     CLARA_AGX_XAVIER,
     JETSON_NX,
     JETSON_XAVIER,
@@ -124,6 +126,8 @@ static JETSON_MODELS: [&str; 8] = [
     JETSON_NANO,
     JETSON_TX2_NX,
     JETSON_ORIN,
+    JETSON_ORIN_NX,
+    JETSON_ORIN_NANO,
 ];
 
 /// Contains all relevant GPIO data for each Jetson platform.
@@ -267,6 +271,27 @@ fn get_model() -> Result<String> {
         "nvidia,p3737-0000+p3701-0004",
     ];
 
+    let compats_jetson_orins_nx = [
+        "nvidia,p3509-0000+p3767-0000",
+        "nvidia,p3768-0000+p3767-0000",
+        "nvidia,p3509-0000+p3767-0001",
+        "nvidia,p3768-0000+p3767-0001",
+        "nvidia,p3768-0000+p3767-0000-super",
+        "nvidia,p3768-0000+p3767-0001-super",
+    ];
+
+    let compats_jetson_orins_nano = [
+        "nvidia,p3509-0000+p3767-0003",
+        "nvidia,p3768-0000+p3767-0003",
+        "nvidia,p3509-0000+p3767-0004",
+        "nvidia,p3768-0000+p3767-0004",
+        "nvidia,p3509-0000+p3767-0005",
+        "nvidia,p3768-0000+p3767-0005",
+        "nvidia,p3768-0000+p3767-0005-super",
+        "nvidia,p3768-0000+p3767-0003-super",
+        "nvidia,p3768-0000+p3767-0004-super",
+    ];
+
     let compats_clara_agx_xavier = ["nvidia,e3900-0000+p2888-0004"];
 
     let compats_nx = [
@@ -325,6 +350,12 @@ fn get_model() -> Result<String> {
         if matches(&compats_jetson_orins, &compats) {
             warn_if_not_carrier_board(&["3737", "0000"]);
             return Ok(String::from(JETSON_ORIN));
+        } else if matches(&compats_jetson_orins_nx, &compats) {
+            warn_if_not_carrier_board(&["3509", "3768"]);
+            return Ok(String::from(JETSON_ORIN_NX));
+        } else if matches(&compats_jetson_orins_nano, &compats) {
+            warn_if_not_carrier_board(&["3509", "3768"]);
+            return Ok(String::from(JETSON_ORIN_NANO));
         } else if matches(&compats_clara_agx_xavier, &compats) {
             warn_if_not_carrier_board(&["3900"]);
             return Ok(String::from(CLARA_AGX_XAVIER));
@@ -628,6 +659,251 @@ fn get_pin_defs(model: &str) -> Result<Vec<PinDefinition>, anyhow::Error> {
     ];
 
     let clara_agx_xavier_pin_defs: [PinDefinition; 0] = [];
+    let jetson_orin_nx_pin_defs = [
+        PinDefinition {
+            gpio: HashMap::from([(164, 144)]),
+            name: HashMap::from([(164, String::from("PAC.06"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 7,
+            bcm: 4,
+            cvm: String::from("GPIO09"),
+            tegra_soc: String::from("GP167"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 112)]),
+            name: HashMap::from([(164, String::from("PR.04"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 11,
+            bcm: 17,
+            cvm: String::from("UART1_RTS"),
+            tegra_soc: String::from("GP72_UART1_RTS_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 50)]),
+            name: HashMap::from([(164, String::from("PH.07"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 12,
+            bcm: 18,
+            cvm: String::from("I2S0_SCLK"),
+            tegra_soc: String::from("GP122"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 122)]),
+            name: HashMap::from([(164, String::from("PY.00"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 13,
+            bcm: 27,
+            cvm: String::from("SPI1_SCK"),
+            tegra_soc: String::from("GP36_SPI3_CLK"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 85)]),
+            name: HashMap::from([(164, String::from("PN.01"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 15,
+            bcm: 22,
+            cvm: String::from("GPIO12"),
+            tegra_soc: String::from("GP88_PWM1"),
+            pwm_chip_sysfs: Some(String::from("3280000.pwm")),
+            pwm_id: Some(0),
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 126)]),
+            name: HashMap::from([(164, String::from("PY.04"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 16,
+            bcm: 23,
+            cvm: String::from("SPI1_CS1"),
+            tegra_soc: String::from("GP40_SPI3_CS1_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 125)]),
+            name: HashMap::from([(164, String::from("PY.03"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 18,
+            bcm: 24,
+            cvm: String::from("SPI1_CS0"),
+            tegra_soc: String::from("GP39_SPI3_CS0_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 135)]),
+            name: HashMap::from([(164, String::from("PZ.05"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 19,
+            bcm: 10,
+            cvm: String::from("SPI0_MOSI"),
+            tegra_soc: String::from("GP49_SPI1_MOSI"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 134)]),
+            name: HashMap::from([(164, String::from("PZ.04"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 21,
+            bcm: 9,
+            cvm: String::from("SPI0_MISO"),
+            tegra_soc: String::from("GP48_SPI1_MISO"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 123)]),
+            name: HashMap::from([(164, String::from("PY.01"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 22,
+            bcm: 25,
+            cvm: String::from("SPI1_MISO"),
+            tegra_soc: String::from("GP37_SPI3_MISO"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 133)]),
+            name: HashMap::from([(164, String::from("PZ.03"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 23,
+            bcm: 11,
+            cvm: String::from("SPI0_SCK"),
+            tegra_soc: String::from("GP47_SPI1_CLK"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 136)]),
+            name: HashMap::from([(164, String::from("PZ.06"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 24,
+            bcm: 8,
+            cvm: String::from("SPI0_CS0"),
+            tegra_soc: String::from("GP50_SPI1_CS0_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 137)]),
+            name: HashMap::from([(164, String::from("PZ.07"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 26,
+            bcm: 7,
+            cvm: String::from("SPI0_CS1"),
+            tegra_soc: String::from("GP51_SPI1_CS1_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 105)]),
+            name: HashMap::from([(164, String::from("PQ.05"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 29,
+            bcm: 5,
+            cvm: String::from("GPIO01"),
+            tegra_soc: String::from("GP65"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 106)]),
+            name: HashMap::from([(164, String::from("PQ.06"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 31,
+            bcm: 6,
+            cvm: String::from("GPIO11"),
+            tegra_soc: String::from("GP66"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 41)]),
+            name: HashMap::from([(164, String::from("PG.06"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 32,
+            bcm: 12,
+            cvm: String::from("GPIO07"),
+            tegra_soc: String::from("GP113_PWM7"),
+            pwm_chip_sysfs: Some(String::from("32e0000.pwm")),
+            pwm_id: Some(0),
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 43)]),
+            name: HashMap::from([(164, String::from("PH.00"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 33,
+            bcm: 13,
+            cvm: String::from("GPIO13"),
+            tegra_soc: String::from("GP115"),
+            pwm_chip_sysfs: Some(String::from("32c0000.pwm")),
+            pwm_id: Some(0),
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 53)]),
+            name: HashMap::from([(164, String::from("PI.02"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 35,
+            bcm: 19,
+            cvm: String::from("I2S0_FS"),
+            tegra_soc: String::from("GP125"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 113)]),
+            name: HashMap::from([(164, String::from("PR.05"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 36,
+            bcm: 16,
+            cvm: String::from("UART1_CTS"),
+            tegra_soc: String::from("GP73_UART1_CTS_N"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 124)]),
+            name: HashMap::from([(164, String::from("PY.02"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 37,
+            bcm: 26,
+            cvm: String::from("SPI1_MOSI"),
+            tegra_soc: String::from("GP38_SPI3_MOSI"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 52)]),
+            name: HashMap::from([(164, String::from("PI.01"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 38,
+            bcm: 20,
+            cvm: String::from("I2S0_SDIN"),
+            tegra_soc: String::from("GP124"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+        PinDefinition {
+            gpio: HashMap::from([(164, 51)]),
+            name: HashMap::from([(164, String::from("PI.00"))]),
+            chip_sysfs: String::from("2200000.gpio"),
+            board: 40,
+            bcm: 21,
+            cvm: String::from("I2S0_SDOUT"),
+            tegra_soc: String::from("GP123"),
+            pwm_chip_sysfs: None,
+            pwm_id: None,
+        },
+    ];
+
 
     let jetson_nx_pin_defs = [
         PinDefinition {
@@ -887,6 +1163,9 @@ fn get_pin_defs(model: &str) -> Result<Vec<PinDefinition>, anyhow::Error> {
     if model == JETSON_ORIN {
         let pin_defs = jetson_orin_pin_defs.to_vec();
         return Ok(pin_defs);
+    } else if model == JETSON_ORIN_NX || model == JETSON_ORIN_NANO {
+        let pin_defs = jetson_orin_nx_pin_defs.to_vec();
+        return Ok(pin_defs);
     } else if model == CLARA_AGX_XAVIER {
         let pin_defs = clara_agx_xavier_pin_defs.to_vec();
         return Ok(pin_defs);
@@ -920,6 +1199,26 @@ fn get_jetson_info(model: &str) -> Result<JetsonInfo, anyhow::Error> {
             ram: String::from("32768M, 65536M"),
             revision: String::from("Unknown"),
             ttype: String::from("JETSON_ORIN"),
+            manufacturer: String::from("NVIDIA"),
+            processor: String::from("A78AE"),
+        };
+        return Ok(jetson_info);
+    } else if model == JETSON_ORIN_NX {
+        let jetson_info = JetsonInfo {
+            p1_revision: 1,
+            ram: String::from("8192M, 16384M"),
+            revision: String::from("Unknown"),
+            ttype: String::from("JETSON_ORIN_NX"),
+            manufacturer: String::from("NVIDIA"),
+            processor: String::from("A78AE"),
+        };
+        return Ok(jetson_info);
+    } else if model == JETSON_ORIN_NANO {
+        let jetson_info = JetsonInfo {
+            p1_revision: 1,
+            ram: String::from("4096M, 8192M"),
+            revision: String::from("Unknown"),
+            ttype: String::from("JETSON_ORIN_NANO"),
             manufacturer: String::from("NVIDIA"),
             processor: String::from("A78AE"),
         };
