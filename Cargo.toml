@@ -1,7 +1,7 @@
 [package]
 name = "jetson_gpio"
-version = "0.1.1"
-authors = ["Roland Kajatin roland.kajatin@gmail.com"]
+version = "0.2.0"
+authors = ["Roland Kajatin roland.kajatin@gmail.com", "Matthew Goodman d3a6d0cec0c16f3e@inboxnegative.com"]
 edition = "2021"
 description = "A Rust port of NVIDIA's Python library for controlling GPIO pins on select Jetson devices"
 documentation = "https://docs.rs/jetson_gpio"
